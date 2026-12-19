@@ -1,128 +1,93 @@
-# Movie App Readme
+# Movie App
 
-Welcome to the Movie App, a React Native project that allows users to explore a vast catalog of movies using The Movie Database (TMDb) API.
+A **React Native** app for browsing movies and TV shows, powered by [The Movie Database (TMDb)](https://developer.themoviedb.org/docs) API.
 
 ## Features
 
-1. **View Movie Catalogs:** Browse through an extensive collection of movies, each with detailed information.
+### Home and catalogs
+
+A slider of upcoming titles on top, followed by horizontal lists of popular movies, popular TV shows, family movies and documentaries.
 
 <p align="center">
     <img src="./assets/screenshots/main.png" width="22%"/>
     <img src="./assets/screenshots/catalogs.png" width="22%"/>
 </p>
 
-2. **Search Functionality:** Easily find your favorite movies by using the search feature.
+### Search
+
+Search movies or TV shows by title.
 
 <p align="center">
     <img src="./assets/screenshots/search.png" width="22%"/>
 </p>
 
-3. **Movie Details:** Navigate to specific movies to access comprehensive details, including genre, rating, description, and release date.
+### Movie details
+
+Poster, genres, star rating, overview and release date.
 
 <p align="center">
     <img src="./assets/screenshots/movie_details.png" width="22%"/>
 </p>
 
-4. **Play Button:** Watch a demo video showcasing the immersive viewing experience and player functionality in both landscape and portrait modes
+### Video player
+
+The play button opens a full-screen player with controls that works in portrait and landscape.
 
 <p align="center">
     <img src="./assets/screenshots/video.png" width="22%"/>
 </p>
 
-## Getting Started
+## Tech stack
 
-To run the Movie App on your local machine, follow these steps:
+| Area | Tools |
+|---|---|
+| App | React Native 0.70, React 18 |
+| Navigation | React Navigation 6 (native stack) |
+| Data | Axios, TMDb REST API |
+| Media | `react-native-video`, `react-native-video-controls`, `react-native-image-slider-box` |
+| UI | `react-native-ratings`, `react-native-vector-icons` |
 
-1. **Clone Repository:**
+## Project structure
+
+```
+screens/      Home, Detail, Search
+components/   Card, List, Navbar, MainNavigation, PlayButton, Video, Error
+services/     TMDb API calls
+themes/       Colors
+```
+
+## Getting started
+
+You need a working [React Native environment](https://reactnative.dev/docs/environment-setup) for Android or iOS.
 
 ```bash
 git clone https://github.com/NemanjaDobranic/movie-app.git
-```
-
-2. **Install Dependencies:**
-
-```bash
 cd movie-app
 npm install
 ```
 
-3. **Configure View Prop Types**
-   To enable ViewPropTypes in React Native version 0.70 and above, follow these steps:
-
-- Use the following command to install the deprecated prop types package:
+React Native 0.70 removed `ViewPropTypes`, which some of the libraries still use. The repository includes a patch for that. Apply it once after installing:
 
 ```bash
-npm i deprecated-react-native-prop-types
+npx patch-package
 ```
 
-- In the **`index.js`** file located in the **`react-native`** folder inside the **`node_modules`**, make the following changes:
+Get an API key from [TMDb](https://developer.themoviedb.org/docs) and set it as `apiKey` in `services/services.js`.
 
-Replace the existing code:
+Run the app:
 
-```js
-  // Deprecated Prop Types
-   get ColorPropType(): $FlowFixMe {
-    invariant(
-      false,
-      'ColorPropType has been removed from React Native. Migrate to ' +
-        "ColorPropType exported from 'deprecated-react-native-prop-types'.",
-    );
-    return require('deprecated-react-native-prop-types').ColorPropType
-   },
-   get EdgeInsetsPropType(): $FlowFixMe {
-    invariant(
-      false,
-      'EdgeInsetsPropType has been removed from React Native. Migrate to ' +
-        "EdgeInsetsPropType exported from 'deprecated-react-native-prop-types'.",
-    );
-    return require('deprecated-react-native-prop-types').EdgeInsetsPropType
-   },
-   get PointPropType(): $FlowFixMe {
-    invariant(
-      false,
-     'PointPropType has been removed from React Native. Migrate to ' +
-        "PointPropType exported from 'deprecated-react-native-prop-types'.",
-    );
-   return require('deprecated-react-native-prop-types').PointPropType
-   },
-   get ViewPropTypes(): $FlowFixMe {
-    invariant(
-      false,
-      'ViewPropTypes has been removed from React Native. Migrate to ' +
-        "ViewPropTypes exported from 'deprecated-react-native-prop-types'.",
-    );
-    return require('deprecated-react-native-prop-types').ViewPropTypes
-   },
-
+```bash
+npm start
 ```
 
-with:
-
-```js
- // Deprecated Prop Types
-  get ColorPropType(): $FlowFixMe {
-    return require('deprecated-react-native-prop-types').ColorPropType
-
-  },
-  get EdgeInsetsPropType(): $FlowFixMe {
-    return require('deprecated-react-native-prop-types').EdgeInsetsPropType
-
-  },
-  get PointPropType(): $FlowFixMe {
-    return require('deprecated-react-native-prop-types').PointPropType
-
-  },
-  get ViewPropTypes(): $FlowFixMe {
-    return require('deprecated-react-native-prop-types').ViewPropTypes
-  },
+```bash
+npm run android
 ```
 
-4. **Configure API Key:**
-   Obtain an API key from [The Movie Database (TMDb)](https://developer.themoviedb.org/docs) and replace **apiKey** value in the _movie-app/services/services.js_ file with your actual API key.
-
-5. **Explore and Enjoy:**
-   Open the app on your emulator or physical device and start exploring the world of movies!
+```bash
+npm run ios
+```
 
 ## License
 
-This project is licensed under the [MIT License](https://opensource.org/license/mit/). You are free to use, modify, and distribute it as per the terms of the license.
+This project is licensed under the [MIT License](https://opensource.org/license/mit/).
