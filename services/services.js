@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
 import axios from 'axios';
 const apiUrl = 'https://api.themoviedb.org/3';
-const apiKey = 'api_key=bf683555ddf55fdde8db118de3587e65';
+const apiKey = 'api_key=YOUR_TMDB_API_KEY';
 
 //Get Popular Movies
 export const getPopularMovies = async () => {
